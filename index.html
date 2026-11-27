@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3b82f6" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://j-svg-code.github.io/promostudio/icon-192.png" />
+  <link rel="apple-touch-icon" href="https://j-svg-code.github.io/promostudio/icon-192.png" />
+  <title>PromoStudio - Generador de Videos Publicitarios</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #243049;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .layout {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .url-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-accent { background: var(--accent); color: #052e16; }
+    .btn-accent:hover { background: #059669; color: white; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .toggles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-card {
+      background: #090d16;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .scenes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .scene-item {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scene-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .scene-item input {
+      padding: 8px;
+      font-size: 0.82rem;
+    }
+
+    .stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone-stage {
+      width: 320px;
+      height: 568px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 50%, #020617 100%);
+      border: 3px solid #334155;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 16px;
+    }
+
+    .stage-bg-glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.35) 0%, transparent 70%);
+      top: -40px;
+      left: -40px;
+      pointer-events: none;
+    }
+
+    .promo-top-badge {
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #60a5fa;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .promo-headline {
+      z-index: 5;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .device-mockup {
+      z-index: 5;
+      width: 235px;
+      height: 365px;
+      background: #000;
+      border-radius: 22px;
+      border: 4px solid #475569;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.65);
+    }
+
+    .device-mockup iframe {
+      width: 375px;
+      height: 585px;
+      border: none;
+      transform: scale(0.61);
+      transform-origin: top left;
+      background: #fff;
+    }
+
+    .touch-pointer {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.55);
+      border: 2px solid #fff;
+      box-shadow: 0 0 15px #3b82f6;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      z-index: 10;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .touch-pointer.active {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .promo-cta {
+      z-index: 5;
+      width: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .bridge-box {
+      background: #090d16;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .bridge-box code {
+      color: var(--accent);
+      font-family: monospace;
+    }
+
+    #downloadArea {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--accent);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">PS</div>
+      <div>
+        <h1>PromoStudio</h1>
+      </div>
+      <span>PWA · 100% Gratis</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>1. Enlace de tu GitHub Pages</span>
+        <span id="bridgeStatus" style="font-size:0.75rem; color: var(--muted);">Esperando enlace...</span>
+      </div>
+
+      <div class="input-group">
+        <div class="url-row">
+          <input type="url" id="appUrl" placeholder="https://tu-usuario.github.io/tu-app/" />
+          <button class="btn" id="btnAnalyze">Analizar</button>
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label class="toggle-card">
+          <span>Voz Narradora</span>
+          <input type="checkbox" id="optVoice" checked />
+        </label>
+        <label class="toggle-card">
+          <span>Música de Fondo</span>
+          <input type="checkbox" id="optMusic" checked />
+        </label>
+      </div>
+
+      <div class="panel-title">
+        <span>2. Guion y Escenas Detectadas</span>
+        <button class="btn btn-outline" id="btnAddScene" style="padding: 5px 10px; font-size: 0.75rem;">+ Escena</button>
+      </div>
+
+      <div class="scenes-list" id="scenesList">
+        <div class="scene-item">
+          <div class="scene-header"><span>ESCENA 1 · GANCHO (4s)</span></div>
+          <input type="text" class="scene-text" value="¿Buscas llevar tu negocio al siguiente nivel?" />
+          <input type="text" class="scene-action" value="intro" placeholder="Acción en app (ej: intro, scroll, click:btn)" />
+        </div>
+        <div class="scene-item">
+          <div class="scene-header"><span>ESCENA 2 · INTERFAZ REAL (5s)</span></div>
+          <input type="text" class="scene-text" value="Control total, rápido y directo desde tu teléfono" />
+          <input type="text" class="scene-action" value="scroll" placeholder="Acción en app" />
+        </div>
+        <div class="scene-item">
+          <div class="scene-header"><span>ESCENA 3 · CIERRE (4s)</span></div>
+          <input type="text" class="scene-text" value="Pruébala hoy mismo. Fácil, rápida y lista para ti." />
+          <input type="text" class="scene-action" value="cta" placeholder="Acción en app" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" id="btnPreview" style="flex:1;">Vista Previa</button>
+        <button class="btn btn-accent" id="btnRecord" style="flex:2;">Grabar y Exportar Video</button>
+      </div>
+
+      <div id="downloadArea">
+        <strong style="color: var(--accent); font-size:0.9rem;">¡Video publicitario generado con éxito!</strong>
+        <a id="downloadLink" class="btn btn-accent" download="video-publicitario.webm">Descargar Video</a>
+      </div>
+
+      <div class="bridge-box">
+        <strong>Conector Automático:</strong> Incluye <code>&lt;script src="promo-bridge.js"&gt;&lt;/script&gt;</code> en tus apps para que PromoStudio detecte sus botones reales y navegue sola dentro del teléfono.
+      </div>
+    </section>
+
+    <section class="panel stage-wrapper">
+      <div class="panel-title" style="width:100%;">
+        <span>Lienzo Vertical (9:16 Reels / Shorts)</span>
+      </div>
+
+      <div class="phone-stage" id="phoneStage">
+        <div class="stage-bg-glow"></div>
+        <div class="promo-top-badge" id="stageAppName">TU APLICACIÓN</div>
+        <div class="promo-headline" id="stageHeadline">Pega tu enlace de GitHub Pages y presiona Analizar</div>
+
+        <div class="device-mockup">
+          <div class="touch-pointer" id="touchPointer"></div>
+          <iframe id="appFrame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+        </div>
+
+        <div class="promo-cta" id="stageCta">Disponible ahora · Pruébala gratis</div>
+      </div>
+
+      <div class="status-bar" id="statusBar">Listo para crear tu anuncio.</div>
+    </section>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const appUrlInput = document.getElementById('appUrl');
+    const btnAnalyze = document.getElementById('btnAnalyze');
+    const btnPreview = document.getElementById('btnPreview');
+    const btnRecord = document.getElementById('btnRecord');
+    const btnAddScene = document.getElementById('btnAddScene');
+    const scenesList = document.getElementById('scenesList');
+    const appFrame = document.getElementById('appFrame');
+    const stageAppName = document.getElementById('stageAppName');
+    const stageHeadline = document.getElementById('stageHeadline');
+    const stageCta = document.getElementById('stageCta');
+    const touchPointer = document.getElementById('touchPointer');
+    const statusBar = document.getElementById('statusBar');
+    const bridgeStatus = document.getElementById('bridgeStatus');
+    const downloadArea = document.getElementById('downloadArea');
+    const downloadLink = document.getElementById('downloadLink');
+
+    let detectedFeatures = [];
+    let isRunning = false;
+    let audioCtx = null;
+    let musicInterval = null;
+
+    window.addEventListener('message', (event) => {
+      if (!event.data || typeof event.data !== 'object') return;
+      if (event.data.type === 'PROMO_BRIDGE_READY') {
+        bridgeStatus.textContent = 'Puente conectado (Control total)';
+        bridgeStatus.style.color = '#10b981';
+        detectedFeatures = event.data.features || [];
+        if (event.data.title) {
+          stageAppName.textContent = event.data.title;
+        }
+        if (detectedFeatures.length > 0) {
+          buildAutoScenes(event.data.title || 'Esta App', detectedFeatures);
+        }
+      }
+    });
+
+    btnAnalyze.addEventListener('click', async () => {
+      const url = appUrlInput.value.trim();
+      if (!url) {
+        alert('Por favor pega el enlace de tu GitHub Pages.');
+        return;
+      }
+
+      statusBar.textContent = 'Analizando aplicación y cargando interfaz real...';
+      bridgeStatus.textContent = 'Cargando vista...';
+      bridgeStatus.style.color = '#94a3b8';
+
+      appFrame.src = url;
+
+      try {
+        const parsed = new URL(url);
+        const hostParts = parsed.hostname.split('.');
+        const pathParts = parsed.pathname.split('/').filter(Boolean);
+
+        if (hostParts[1] === 'github' && hostParts[2] === 'io' && pathParts.length > 0) {
+          const user = hostParts[0];
+          const repo = pathParts[0];
+          stageAppName.textContent = repo.replace(/-/g, ' ').toUpperCase();
+          stageCta.textContent = `Entra ya: ${parsed.hostname}/${repo}`;
+
+          const repoRes = await fetch(`https://api.github.com/repos/${user}/${repo}`);
+          if (repoRes.ok) {
+            const repoData = await repoRes.json();
+            const appTitle = repoData.name.replace(/-/g, ' ');
+            const appDesc = repoData.description || 'La herramienta inteligente diseñada para facilitarte el trabajo.';
+            stageAppName.textContent = appTitle.toUpperCase();
+
+            const rawRes = await fetch(`https://raw.githubusercontent.com/${user}/${repo}/main/index.html`);
+            let extractedTexts = [];
+            if (rawRes.ok) {
+              const htmlText = await rawRes.text();
+              const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+              const pageTitle = doc.querySelector('title')?.textContent?.trim();
+              if (pageTitle) stageAppName.textContent = pageTitle;
+
+              doc.querySelectorAll('h1, h2, h3, button').forEach(el => {
+                const txt = el.textContent.trim().replace(/\s+/g, ' ');
+                if (txt.length >= 4 && txt.length <= 45 && !extractedTexts.includes(txt)) {
+                  extractedTexts.push(txt);
+                }
+              });
+            }
+
+            buildAutoScenes(stageAppName.textContent, extractedTexts, appDesc);
+            statusBar.textContent = '¡Aplicación analizada! Revisa las escenas o graba directo.';
+          }
+        } else {
+          stageAppName.textContent = parsed.hostname;
+          statusBar.textContent = 'Interfaz cargada. Edita las escenas y presiona Grabar.';
+        }
+      } catch (err) {
+        statusBar.textContent = 'Interfaz cargada en el visor.';
+      }
+    });
+
+    function buildAutoScenes(title, features, description = '') {
+      scenesList.innerHTML = '';
+      const scenes = [
+        {
+          label: 'GANCHO INICIAL',
+          text: description ? description : `Descubre todo lo que puedes hacer con ${title}`,
+          action: 'intro'
+        }
+      ];
+
+      const topFeatures = features.slice(0, 3);
+      if (topFeatures.length > 0) {
+        topFeatures.forEach((feat, idx) => {
+          scenes.push({
+            label: `FUNCIÓN REAL ${idx + 1}`,
+            text: `Explora: ${feat}`,
+            action: `click:${feat}`
+          });
+        });
+      } else {
+        scenes.push({
+          label: 'DEMO EN VIVO',
+          text: `Interfaz rápida, moderna y pensada para ti`,
+          action: 'scroll'
+        });
+      }
+
+      scenes.push({
+        label: 'LLAMADO A LA ACCIÓN',
+        text: `Empieza a usar ${title} hoy mismo`,
+        action: 'cta'
+      });
+
+      scenes.forEach((sc, i) => addSceneElement(sc.label, sc.text, sc.action, i + 1));
+    }
+
+    function addSceneElement(label = 'ESCENA', text = '', action = 'scroll', index = null) {
+      const num = index || scenesList.children.length + 1;
+      const div = document.createElement('div');
+      div.className = 'scene-item';
+      div.innerHTML = `
+        <div class="scene-header">
+          <span>ESCENA ${num} · ${label}</span>
+          <span style="cursor:pointer; color:#ef4444;" onclick="this.parentElement.parentElement.remove()">✕</span>
+        </div>
+        <input type="text" class="scene-text" value="${text.replace(/"/g, '&quot;')}" />
+        <input type="text" class="scene-action" value="${action}" placeholder="Acción (intro, scroll, click:Texto)" />
+      `;
+      scenesList.appendChild(div);
+    }
+
+    btnAddScene.addEventListener('click', () => addSceneElement('PERSONALIZADA', 'Nueva característica destacada', 'scroll'));
+
+    function startBackgroundBeat() {
+      if (!document.getElementById('optMusic').checked) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+      let step = 0;
+
+      musicInterval = setInterval(() => {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+        step++;
+      }, 420);
+    }
+
+    function stopBackgroundBeat() {
+      if (musicInterval) clearInterval(musicInterval);
+      if (audioCtx) {
+        audioCtx.close();
+        audioCtx = null;
+      }
+    }
+
+    function speakText(text) {
+      if (!document.getElementById('optVoice').checked || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'es-ES';
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function triggerAppAction(action) {
+      touchPointer.style.top = `${35 + Math.random() * 45}%`;
+      touchPointer.style.left = `${30 + Math.random() * 40}%`;
+      touchPointer.classList.add('active');
+      setTimeout(() => touchPointer.classList.remove('active'), 600);
+
+      if (appFrame.contentWindow) {
+        appFrame.contentWindow.postMessage({
+          type: 'PROMO_BRIDGE_ACTION',
+          action: action
+        }, '*');
+      }
+    }
+
+    async function runSequence(onFinish) {
+      if (isRunning) return;
+      isRunning = true;
+      const items = Array.from(scenesList.querySelectorAll('.scene-item'));
+      startBackgroundBeat();
+
+      for (let i = 0; i < items.length; i++) {
+        const text = items[i].querySelector('.scene-text').value;
+        const action = items[i].querySelector('.scene-action').value;
+
+        stageHeadline.style.opacity = '0';
+        stageHeadline.style.transform = 'translateY(10px)';
+        await new Promise(r => setTimeout(r, 200));
+
+        stageHeadline.textContent = text;
+        stageHeadline.style.opacity = '1';
+        stageHeadline.style.transform = 'translateY(0)';
+
+        statusBar.textContent = `Reproduciendo escena ${i + 1} de ${items.length}...`;
+        speakText(text);
+        triggerAppAction(action);
+
+        const duration = Math.max(3800, text.length * 65);
+        await new Promise(r => setTimeout(r, duration));
+      }
+
+      stopBackgroundBeat();
+      isRunning = false;
+      statusBar.textContent = 'Secuencia finalizada.';
+      if (onFinish) onFinish();
+    }
+
+    btnPreview.addEventListener('click', () => runSequence());
+
+    btnRecord.addEventListener('click', async () => {
+      try {
+        downloadArea.style.display = 'none';
+        statusBar.textContent = 'Selecciona esta pestaña en el aviso del navegador para capturar el video...';
+
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: 30 },
+          audio: true,
+          preferCurrentTab: true
+        });
+
+        const chunks = [];
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+
+        recorder.ondataavailable = e => {
+          if (e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const videoUrl = URL.createObjectURL(blob);
+          downloadLink.href = videoUrl;
+          downloadArea.style.display = 'flex';
+          statusBar.textContent = '¡Listo! Descarga tu video publicitario abajo.';
+        };
+
+        recorder.start();
+        await runSequence(() => {
+          if (recorder.state !== 'inactive') recorder.stop();
+        });
+
+      } catch (err) {
+        statusBar.textContent = 'Grabación cancelada o no soportada en este navegador. Usa Vista Previa o grabador de pantalla.';
+      }
+    });
+  </script>
+</body>
+</html>
