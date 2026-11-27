@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#3b82f6" />
+  <meta name="theme-color" content="#6366f1" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://j-svg-code.github.io/promostudio/icon-192.png" />
   <link rel="apple-touch-icon" href="https://j-svg-code.github.io/promostudio/icon-192.png" />
-  <title>PromoStudio - Generador de Videos Publicitarios</title>
+  <title>PromoStudio v3 - Estudio de Lanzamiento de Apps</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
-      --border: #243049;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
+      --bg: #070b14;
+      --card: #111827;
+      --border: #1f2937;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
       --accent: #10b981;
-      --danger: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --text: #f9fafb;
+      --muted: #9ca3af;
     }
 
     * {
@@ -40,13 +39,13 @@
 
     header {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .brand {
@@ -56,40 +55,41 @@
     }
 
     .brand-badge {
-      background: linear-gradient(135deg, var(--primary), #8b5cf6);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 17px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
     }
 
     .brand h1 {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 900;
       letter-spacing: -0.5px;
     }
 
     .brand span {
-      font-size: 0.75rem;
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.12);
-      padding: 3px 8px;
+      font-size: 0.72rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 4px 10px;
       border-radius: 99px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .layout {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       display: grid;
-      grid-template-columns: 1fr 380px;
+      grid-template-columns: 1fr 390px;
       gap: 20px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .layout {
         grid-template-columns: 1fr;
       }
@@ -98,40 +98,33 @@
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     .panel-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    input[type="text"], input[type="url"] {
+    input[type="text"], input[type="url"], select {
       width: 100%;
       background: #090d16;
-      border: 1px solid var(--border);
+      border: 1px solid #283548;
       color: var(--text);
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 0.88rem;
       outline: none;
     }
 
-    input:focus {
+    input:focus, select:focus {
       border-color: var(--primary);
     }
 
@@ -144,30 +137,30 @@
       background: var(--primary);
       color: white;
       border: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      padding: 11px 15px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.86rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: 0.2s;
+      gap: 7px;
+      transition: transform 0.15s ease, background 0.2s ease;
       text-decoration: none;
     }
 
+    .btn:active { transform: scale(0.98); }
     .btn:hover { background: var(--primary-hover); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-accent { background: var(--accent); color: #052e16; }
-    .btn-accent:hover { background: #059669; color: white; }
+    .btn-accent:hover { background: #059669; color: #fff; }
     .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
+      background: #0d1322;
+      border: 1px solid #283548;
       color: var(--text);
     }
 
-    .toggles {
+    .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -175,28 +168,28 @@
 
     .toggle-card {
       background: #090d16;
-      border: 1px solid var(--border);
+      border: 1px solid #283548;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
     .scenes-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 310px;
+      max-height: 290px;
       overflow-y: auto;
     }
 
     .scene-item {
       background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid #222e42;
+      border-radius: 12px;
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -206,111 +199,185 @@
     .scene-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--primary);
-      font-weight: 700;
+      font-size: 0.72rem;
+      color: #818cf8;
+      font-weight: 800;
     }
 
     .scene-item input {
-      padding: 8px;
+      padding: 8px 10px;
       font-size: 0.82rem;
     }
 
+    /* Escenario cinematográfico 9:16 */
     .stage-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .phone-stage {
-      width: 320px;
-      height: 568px;
-      border-radius: 24px;
+      width: 326px;
+      height: 580px;
+      border-radius: 28px;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(160deg, #1e293b 0%, #0f172a 50%, #020617 100%);
-      border: 3px solid #334155;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      background: radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.34), transparent 55%),
+                  radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.24), transparent 55%),
+                  linear-gradient(170deg, #0f172a 0%, #060a13 100%);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 16px;
-      transition: all 0.3s ease;
+      padding: 20px 15px;
+      transition: background 0.6s ease;
     }
 
-    .stage-bg-glow {
+    /* Temas visuales de alto impacto */
+    .phone-stage.theme-neon {
+      background: radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.36), transparent 55%),
+                  radial-gradient(circle at 20% 90%, rgba(59, 130, 246, 0.32), transparent 55%),
+                  linear-gradient(165deg, #130b2e 0%, #070916 100%);
+    }
+
+    .phone-stage.theme-emerald {
+      background: radial-gradient(circle at 80% 15%, rgba(16, 185, 129, 0.35), transparent 55%),
+                  radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.25), transparent 55%),
+                  linear-gradient(165deg, #06221c 0%, #050b12 100%);
+    }
+
+    .phone-stage.theme-gold {
+      background: radial-gradient(circle at 50% 12%, rgba(245, 158, 11, 0.32), transparent 55%),
+                  radial-gradient(circle at 80% 85%, rgba(217, 119, 6, 0.22), transparent 55%),
+                  linear-gradient(165deg, #1c1407 0%, #090807 100%);
+    }
+
+    .ambient-orb {
       position: absolute;
-      width: 260px;
-      height: 260px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(59,130,246,0.35) 0%, transparent 70%);
-      top: -40px;
-      left: -40px;
+      filter: blur(45px);
+      opacity: 0.55;
       pointer-events: none;
+      animation: floatOrb 6s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      background: #6366f1;
+      top: -50px;
+      left: -40px;
+    }
+
+    .orb-2 {
+      background: #10b981;
+      bottom: -50px;
+      right: -40px;
+      animation-delay: -3s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(24px, 28px) scale(1.15); }
+    }
+
+    .top-header-block {
+      z-index: 6;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
     }
 
     .promo-top-badge {
-      z-index: 5;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(8px);
-      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 5px 13px;
       border-radius: 99px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #60a5fa;
-      border: 1px solid rgba(255,255,255,0.15);
-      text-align: center;
+      color: #a5b4fc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .promo-headline {
-      z-index: 5;
       text-align: center;
-      font-size: 1.2rem;
+      font-size: 1.16rem;
       font-weight: 900;
-      line-height: 1.22;
+      line-height: 1.2;
       color: #ffffff;
-      text-shadow: 0 4px 12px rgba(0,0,0,0.6);
-      min-height: 52px;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+      min-height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 6px;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      padding: 6px 8px;
+      border-radius: 14px;
+      background: rgba(9, 13, 22, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      width: 100%;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .promo-headline.pop-in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .promo-headline.pop-out {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
     }
 
     .device-mockup {
       z-index: 5;
-      width: 235px;
-      height: 365px;
-      background: #000;
-      border-radius: 22px;
-      border: 4px solid #475569;
+      width: 236px;
+      height: 368px;
+      background: #020617;
+      border-radius: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.22);
       overflow: hidden;
       position: relative;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.65);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(99, 102, 241, 0.25);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
+    }
+
+    .device-mockup.cam-zoom {
+      transform: scale(1.06) rotate(-1deg);
+      box-shadow: 0 26px 55px rgba(99, 102, 241, 0.38);
+    }
+
+    .device-mockup.cam-tilt-right {
+      transform: scale(1.04) rotate(1.4deg);
+    }
+
+    .device-mockup.cam-reset {
+      transform: scale(1) rotate(0deg);
     }
 
     .device-mockup iframe {
       width: 375px;
       height: 585px;
       border: none;
-      transform: scale(0.61);
+      transform: scale(0.615);
       transform-origin: top left;
-      background: #fff;
+      background: #ffffff;
     }
 
     .touch-pointer {
       position: absolute;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: rgba(59, 130, 246, 0.55);
-      border: 2px solid #fff;
-      box-shadow: 0 0 18px #3b82f6;
+      background: rgba(99, 102, 241, 0.6);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.95);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0);
@@ -320,25 +387,43 @@
     }
 
     .touch-pointer.active {
-      transform: translate(-50%, -50%) scale(1);
+      transform: translate(-50%, -50%) scale(1.15);
     }
 
     .promo-cta {
-      z-index: 5;
+      z-index: 6;
       width: 100%;
-      background: linear-gradient(90deg, #3b82f6, #10b981);
-      color: #fff;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      color: #ffffff;
       text-align: center;
-      padding: 10px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
       font-weight: 800;
-      font-size: 0.82rem;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+      font-size: 0.8rem;
+      letter-spacing: 0.2px;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
       word-break: break-word;
     }
 
+    .progress-track {
+      z-index: 7;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6366f1, #34d399);
+      transition: width 0.25s linear;
+    }
+
     .status-bar {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       text-align: center;
       min-height: 20px;
@@ -346,20 +431,20 @@
 
     .bridge-box {
       background: #090d16;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.78rem;
+      border: 1px dashed #283548;
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 0.76rem;
       color: var(--muted);
       line-height: 1.4;
     }
 
     .bridge-box code {
-      color: var(--accent);
+      color: #34d399;
       font-family: monospace;
     }
 
-    /* Modo Pantalla Completa Limpia para Grabar en Celular */
+    /* Pantalla completa limpia para celular */
     body.fullscreen-record-mode {
       padding: 0;
       overflow: hidden;
@@ -394,27 +479,27 @@
     body.fullscreen-record-mode .phone-stage {
       width: 100vw;
       height: 100vh;
-      max-width: 430px;
+      max-width: 440px;
       border-radius: 0;
       border: none;
-      padding: 36px 20px;
+      padding: 34px 18px;
     }
 
     body.fullscreen-record-mode .device-mockup {
-      width: 270px;
-      height: 430px;
+      width: 274px;
+      height: 432px;
     }
 
     body.fullscreen-record-mode .device-mockup iframe {
       width: 375px;
       height: 600px;
-      transform: scale(0.705);
+      transform: scale(0.715);
     }
 
     .countdown-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.88);
+      background: rgba(2, 6, 23, 0.9);
       z-index: 9999;
       display: none;
       flex-direction: column;
@@ -428,7 +513,7 @@
     .countdown-number {
       font-size: 4.5rem;
       font-weight: 900;
-      color: var(--accent);
+      color: #34d399;
     }
 
     .exit-fs-btn {
@@ -436,12 +521,12 @@
       top: 10px;
       right: 10px;
       z-index: 9998;
-      background: rgba(15, 23, 42, 0.65);
-      color: #94a3b8;
-      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(15, 23, 42, 0.7);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 99px;
-      padding: 5px 10px;
-      font-size: 0.7rem;
+      padding: 5px 11px;
+      font-size: 0.72rem;
       display: none;
       cursor: pointer;
     }
@@ -454,7 +539,7 @@
       display: none;
       flex-direction: column;
       gap: 10px;
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(16, 185, 129, 0.12);
       border: 1px solid var(--accent);
       padding: 12px;
       border-radius: 12px;
@@ -467,9 +552,9 @@
   <button class="exit-fs-btn" id="btnExitFs">Salir</button>
 
   <div class="countdown-overlay" id="countdownOverlay">
-    <div style="font-size:1rem; color:#94a3b8; font-weight:700;">Activa la grabadora de tu teléfono</div>
+    <div style="font-size:1rem; color:#9ca3af; font-weight:700;">Activa la grabadora de tu teléfono</div>
     <div class="countdown-number" id="countdownNumber">3</div>
-    <div style="font-size:0.85rem; color:#cbd5e1;">El anuncio comenzará automáticamente</div>
+    <div style="font-size:0.85rem; color:#e5e7eb;">El video de lanzamiento comenzará en breve</div>
   </div>
 
   <header>
@@ -478,7 +563,7 @@
       <div>
         <h1>PromoStudio</h1>
       </div>
-      <span>PWA · v2 Inteligente</span>
+      <span>PWA · v3 Estudio</span>
     </div>
   </header>
 
@@ -486,46 +571,65 @@
     <section class="panel controls-panel">
       <div class="panel-title">
         <span>1. Enlace de tu GitHub Pages</span>
-        <span id="bridgeStatus" style="font-size:0.75rem; color: var(--muted);">Esperando enlace...</span>
+        <span id="bridgeStatus" style="font-size:0.74rem; color: var(--muted);">Esperando enlace...</span>
       </div>
 
-      <div class="input-group">
-        <div class="url-row">
-          <input type="url" id="appUrl" placeholder="https://tu-usuario.github.io/tu-app/" />
-          <button class="btn" id="btnAnalyze">Analizar</button>
+      <div class="url-row">
+        <input type="url" id="appUrl" placeholder="https://tu-usuario.github.io/tu-app/" />
+        <button class="btn" id="btnAnalyze">Analizar</button>
+      </div>
+
+      <div class="grid-2">
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <label style="font-size:0.74rem; color:var(--muted); font-weight:700;">Estilo Visual</label>
+          <select id="optTheme">
+            <option value="default">Índigo Tech (Moderno)</option>
+            <option value="neon">Neón Viral (Redes)</option>
+            <option value="emerald">Esmeralda Pro (Negocios)</option>
+            <option value="gold">Dorado Premium (Lanzamiento)</option>
+          </select>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <label style="font-size:0.74rem; color:var(--muted); font-weight:700;">Tono de Voz</label>
+          <select id="optVoiceStyle">
+            <option value="natural">Fluida y Cercana (0.96x)</option>
+            <option value="energetic">Dinámica Comercial (1.03x)</option>
+            <option value="calm">Pausada y Clara (0.90x)</option>
+          </select>
         </div>
       </div>
 
-      <div class="toggles">
+      <div class="grid-2">
         <label class="toggle-card">
           <span>Voz Narradora</span>
           <input type="checkbox" id="optVoice" checked />
         </label>
         <label class="toggle-card">
-          <span>Música de Fondo</span>
+          <span>Música Ambiental</span>
           <input type="checkbox" id="optMusic" checked />
         </label>
       </div>
 
       <div class="panel-title">
-        <span>2. Guion Comercial Automático</span>
-        <button class="btn btn-outline" id="btnAddScene" style="padding: 5px 10px; font-size: 0.75rem;">+ Escena</button>
+        <span>2. Guion Narrativo Completo</span>
+        <button class="btn btn-outline" id="btnAddScene" style="padding: 5px 10px; font-size: 0.74rem;">+ Escena</button>
       </div>
 
       <div class="scenes-list" id="scenesList">
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 1 · GANCHO</span></div>
-          <input type="text" class="scene-text" value="Lleva el control total de tu negocio desde tu teléfono" />
+          <div class="scene-header"><span>ESCENA 1 · PROMESA CLARA</span></div>
+          <input type="text" class="scene-text" value="Administra tu negocio completo desde el celular, sin complicaciones" />
           <input type="text" class="scene-action" value="intro" placeholder="Acción (intro, scroll, click:Nombre)" />
         </div>
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 2 · DEMO EN VIVO</span></div>
-          <input type="text" class="scene-text" value="Rápida, intuitiva y lista para trabajar sin complicaciones" />
+          <div class="scene-header"><span>ESCENA 2 · FUNCIONES EN VIVO</span></div>
+          <input type="text" class="scene-text" value="Controla inventario, ventas y cobros al instante en una sola pantalla" />
           <input type="text" class="scene-action" value="scroll" placeholder="Acción en app" />
         </div>
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 3 · CIERRE</span></div>
-          <input type="text" class="scene-text" value="Pruébala hoy mismo y haz crecer tu negocio" />
+          <div class="scene-header"><span>ESCENA 3 · CIERRE DIRECTO</span></div>
+          <input type="text" class="scene-text" value="Rápida, práctica y lista para usar hoy mismo" />
           <input type="text" class="scene-action" value="cta" placeholder="Acción en app" />
         </div>
       </div>
@@ -535,7 +639,7 @@
         <button class="btn btn-accent" id="btnMobileFullscreen" style="flex:2;">Grabar en Celular (Pantalla Completa)</button>
       </div>
 
-      <button class="btn btn-outline" id="btnRecord" style="width:100%; font-size:0.82rem;">Exportar Video Directo (PC / Escritorio)</button>
+      <button class="btn btn-outline" id="btnRecord" style="width:100%; font-size:0.8rem;">Exportar Video Directo (PC / Escritorio)</button>
 
       <div id="downloadArea">
         <strong style="color: var(--accent); font-size:0.9rem;">¡Video publicitario generado con éxito!</strong>
@@ -543,7 +647,7 @@
       </div>
 
       <div class="bridge-box">
-        <strong>Conector Inteligente:</strong> Incluye <code>&lt;script src="promo-bridge.js"&gt;&lt;/script&gt;</code> en tus apps. PromoStudio filtra botones administrativos y redacta frases vendedoras automáticamente.
+        <strong>Conector Inteligente:</strong> Enlaza <code>&lt;script src="promo-bridge.js"&gt;&lt;/script&gt;</code> en tus apps para mostrar funciones reales, mover la cámara y explicar qué hace la app de principio a fin.
       </div>
     </section>
 
@@ -553,19 +657,27 @@
       </div>
 
       <div class="phone-stage" id="phoneStage">
-        <div class="stage-bg-glow"></div>
-        <div class="promo-top-badge" id="stageAppName">TU APLICACIÓN</div>
-        <div class="promo-headline" id="stageHeadline">Pega tu enlace de GitHub Pages y presiona Analizar</div>
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
 
-        <div class="device-mockup">
+        <div class="top-header-block">
+          <div class="promo-top-badge" id="stageAppName">TU APLICACIÓN</div>
+          <div class="promo-headline pop-in" id="stageHeadline">Pega tu enlace de GitHub Pages y presiona Analizar</div>
+        </div>
+
+        <div class="device-mockup cam-reset" id="deviceMockup">
           <div class="touch-pointer" id="touchPointer"></div>
           <iframe id="appFrame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
         </div>
 
         <div class="promo-cta" id="stageCta">Disponible ahora · Pruébala gratis</div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
       </div>
 
-      <div class="status-bar" id="statusBar">Listo para crear tu anuncio.</div>
+      <div class="status-bar" id="statusBar">Listo para crear un video claro y completo.</div>
     </section>
   </main>
 
@@ -583,11 +695,16 @@
     const btnExitFs = document.getElementById('btnExitFs');
     const btnRecord = document.getElementById('btnRecord');
     const btnAddScene = document.getElementById('btnAddScene');
+    const optTheme = document.getElementById('optTheme');
+    const optVoiceStyle = document.getElementById('optVoiceStyle');
     const scenesList = document.getElementById('scenesList');
     const appFrame = document.getElementById('appFrame');
+    const phoneStage = document.getElementById('phoneStage');
+    const deviceMockup = document.getElementById('deviceMockup');
     const stageAppName = document.getElementById('stageAppName');
     const stageHeadline = document.getElementById('stageHeadline');
     const stageCta = document.getElementById('stageCta');
+    const progressFill = document.getElementById('progressFill');
     const touchPointer = document.getElementById('touchPointer');
     const statusBar = document.getElementById('statusBar');
     const bridgeStatus = document.getElementById('bridgeStatus');
@@ -596,47 +713,73 @@
     const countdownOverlay = document.getElementById('countdownOverlay');
     const countdownNumber = document.getElementById('countdownNumber');
 
-    let detectedFeatures = [];
     let isRunning = false;
     let audioCtx = null;
     let musicInterval = null;
+    let selectedSpanishVoice = null;
 
-    // Redactor comercial automático según las palabras clave detectadas
-    function generateCommercialCopy(featureLabel, appName) {
+    // Seleccionar la voz en español más natural disponible en el dispositivo
+    function loadBestSpanishVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return;
+      const spanishVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+      selectedSpanishVoice =
+        spanishVoices.find(v => /natural|google|neural|microsoft|sabina|lucia|sofia|elena|jorge|diego/i.test(v.name)) ||
+        spanishVoices.find(v => /es-419|es-mx|es-us|es-es/i.test(v.lang)) ||
+        spanishVoices[0] ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadBestSpanishVoice();
+      window.speechSynthesis.onvoiceschanged = loadBestSpanishVoice;
+    }
+
+    // Cambiar tema visual en tiempo real
+    optTheme.addEventListener('change', () => {
+      phoneStage.classList.remove('theme-neon', 'theme-emerald', 'theme-gold');
+      if (optTheme.value !== 'default') {
+        phoneStage.classList.add(`theme-${optTheme.value}`);
+      }
+    });
+
+    // Redacción explicativa y comercial para que cualquiera entienda qué hace la app al ver el video
+    function explainFeatureClearly(featureLabel, appName) {
       const lower = featureLabel.toLowerCase();
       if (lower.includes('venta') || lower.includes('vender')) {
-        return 'Registra tus ventas en segundos y agiliza cada cobro';
+        return `Con ${appName} registras cada venta rápido y mantienes tus cobros al día`;
       }
       if (lower.includes('inventario') || lower.includes('producto') || lower.includes('stock')) {
-        return 'Controla tu inventario, precios y existencias al instante';
+        return `Revisa tu inventario y precios en segundos para saber qué tienes disponible`;
       }
       if (lower.includes('caja') || lower.includes('resumen') || lower.includes('reporte')) {
-        return 'Visualiza tus ganancias y movimientos en tiempo real';
+        return `Mira el resumen de tu caja y tus resultados diarios de forma clara`;
       }
       if (lower.includes('fiado') || lower.includes('deuda') || lower.includes('crédito') || lower.includes('credito')) {
-        return 'Administra cuentas por cobrar y abonos sin perder un centavo';
+        return `Lleva el control de créditos, fiados y abonos sin anotaciones sueltas`;
       }
       if (lower.includes('tasa') || lower.includes('divisa') || lower.includes('moneda')) {
-        return 'Cálculos automáticos con tasa actualizada al momento';
+        return `Calcula montos con tu tasa de cambio sin hacer cuentas manuales`;
       }
       if (lower.includes('suscrip') || lower.includes('pago móvil') || lower.includes('pago movil')) {
-        return 'Activa tu cuenta fácil y rápido con Pago Móvil';
+        return `Gestiona planes y pagos de forma sencilla desde tu teléfono`;
       }
       if (lower.includes('equipo') || lower.includes('qr') || lower.includes('sincron')) {
-        return 'Conecta a tu equipo de trabajo con sincronización al instante';
+        return `Sincroniza el trabajo de tu equipo de forma rápida y ordenada`;
       }
       if (lower.includes('catálogo') || lower.includes('catalogo') || lower.includes('cliente')) {
-        return 'Muestra tus productos de forma profesional a tus clientes';
+        return `Presenta tus productos y atiende a tus clientes con mayor orden`;
       }
-      return `Gestiona fácilmente ${featureLabel} desde ${appName}`;
+      return `En ${appName} también puedes usar ${featureLabel} directamente desde la app`;
     }
 
     function filterUsefulFeatures(rawList) {
-      const banned = ['cerrar', 'salir', 'cancelar', 'guardar', 'ok', 'aceptar', 'aviso', 'eliminar', 'borrar'];
+      const banned = ['cerrar', 'salir', 'cancelar', 'guardar', 'ok', 'aceptar', 'aviso', 'eliminar', 'borrar', 'idioma', 'español', 'english'];
       return rawList.filter((item) => {
         const clean = item.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
         const lower = clean.toLowerCase();
-        if (clean.length < 3 || clean.length > 40) return false;
+        if (clean.length < 3 || clean.length > 42) return false;
         return !banned.some((b) => lower.includes(b));
       });
     }
@@ -645,13 +788,12 @@
       if (!event.data || typeof event.data !== 'object') return;
       if (event.data.type === 'PROMO_BRIDGE_READY') {
         bridgeStatus.textContent = 'Puente conectado (Control total)';
-        bridgeStatus.style.color = '#10b981';
+        bridgeStatus.style.color = '#34d399';
         const cleanFeatures = filterUsefulFeatures(event.data.features || []);
-        detectedFeatures = cleanFeatures;
         const cleanTitle = (event.data.title || 'Esta App').split('-')[0].trim();
         stageAppName.textContent = cleanTitle;
         if (cleanFeatures.length > 0) {
-          buildAutoScenes(cleanTitle, cleanFeatures);
+          buildCompleteStoryScenes(cleanTitle, cleanFeatures, '');
         }
       }
     });
@@ -663,9 +805,9 @@
         return;
       }
 
-      statusBar.textContent = 'Analizando aplicación y seleccionando las mejores escenas...';
+      statusBar.textContent = 'Analizando tu aplicación para explicar qué hace de principio a fin...';
       bridgeStatus.textContent = 'Cargando vista...';
-      bridgeStatus.style.color = '#94a3b8';
+      bridgeStatus.style.color = '#9ca3af';
 
       appFrame.src = url;
 
@@ -679,7 +821,7 @@
           const repo = pathParts[0];
           const fallbackName = repo.replace(/-/g, ' ');
           stageAppName.textContent = fallbackName.toUpperCase();
-          stageCta.textContent = `Entra ya: ${parsed.hostname}/${repo}`;
+          stageCta.textContent = `Pruébala en: ${parsed.hostname}/${repo}`;
 
           const repoRes = await fetch(`https://api.github.com/repos/${user}/${repo}`);
           if (repoRes.ok) {
@@ -696,7 +838,7 @@
               const pageTitle = doc.querySelector('title')?.textContent?.split('-')[0]?.trim();
               if (pageTitle) stageAppName.textContent = pageTitle;
 
-              doc.querySelectorAll('nav button, [role="tab"], h2, h3, button').forEach(el => {
+              doc.querySelectorAll('nav button, [role="tab"], h2, h3, button, label').forEach(el => {
                 const txt = el.textContent.trim().replace(/\s+/g, ' ');
                 if (!extractedTexts.includes(txt)) {
                   extractedTexts.push(txt);
@@ -705,8 +847,8 @@
             }
 
             const filtered = filterUsefulFeatures(extractedTexts);
-            buildAutoScenes(stageAppName.textContent, filtered, appDesc);
-            statusBar.textContent = '¡Guion comercial listo! Puedes editarlo o iniciar la vista previa.';
+            buildCompleteStoryScenes(stageAppName.textContent, filtered, appDesc);
+            statusBar.textContent = '¡Guion completo listo! Explica qué hace la app y muestra sus funciones.';
           }
         } else {
           stageAppName.textContent = parsed.hostname;
@@ -717,12 +859,17 @@
       }
     });
 
-    function buildAutoScenes(title, features, description = '') {
+    // Construye una historia completa: 1) Qué es y para qué sirve, 2-4) Funciones clave, 5) Cómo empezar
+    function buildCompleteStoryScenes(title, features, description = '') {
       scenesList.innerHTML = '';
+      const overviewText = description
+        ? `${title} es una app pensada para ${description.charAt(0).toLowerCase() + description.slice(1)}`
+        : `Conoce ${title}, la aplicación para organizar tu trabajo y tener todo claro desde tu teléfono`;
+
       const scenes = [
         {
-          label: 'GANCHO COMERCIAL',
-          text: description ? description : `Transforma la gestión de tu negocio con ${title}`,
+          label: 'QUÉ HACE LA APP',
+          text: overviewText,
           action: 'intro'
         }
       ];
@@ -731,22 +878,22 @@
       if (topFeatures.length > 0) {
         topFeatures.forEach((feat, idx) => {
           scenes.push({
-            label: `BENEFICIO ${idx + 1} (${feat})`,
-            text: generateCommercialCopy(feat, title),
+            label: `FUNCIÓN ${idx + 1} · ${feat}`,
+            text: explainFeatureClearly(feat, title),
             action: `click:${feat}`
           });
         });
       } else {
         scenes.push({
-          label: 'DEMO EN VIVO',
-          text: `Todo organizado, rápido y directo desde tu teléfono`,
+          label: 'CÓMO FUNCIONA',
+          text: `Abre la aplicación, navega por sus secciones y ten tus datos siempre a la mano`,
           action: 'scroll'
         });
       }
 
       scenes.push({
-        label: 'LLAMADO A LA ACCIÓN',
-        text: `Empieza a usar ${title} hoy mismo`,
+        label: 'POR QUÉ ELEGIRLA Y DÓNDE ENTRAR',
+        text: `Simple, rápida y lista para acompañarte. Entra al enlace y pruébala hoy mismo`,
         action: 'cta'
       });
 
@@ -768,31 +915,34 @@
       scenesList.appendChild(div);
     }
 
-    btnAddScene.addEventListener('click', () => addSceneElement('PERSONALIZADA', 'Beneficio destacado de tu app', 'scroll'));
+    btnAddScene.addEventListener('click', () => addSceneElement('DETALLE CLAVE', 'Explica aquí otra función importante de la aplicación', 'scroll'));
 
-    function startBackgroundBeat() {
+    // Música suave ambiental de fondo que no compite con la voz
+    function startBackgroundMusic() {
       if (!document.getElementById('optMusic').checked) return;
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+      const chordNotes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63];
       let step = 0;
 
       musicInterval = setInterval(() => {
         if (!audioCtx) return;
+        const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(chordNotes[step % chordNotes.length], now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.35);
+        osc.start(now);
+        osc.stop(now + 0.56);
         step++;
-      }, 420);
+      }, 520);
     }
 
-    function stopBackgroundBeat() {
+    function stopBackgroundMusic() {
       if (musicInterval) clearInterval(musicInterval);
       if (audioCtx) {
         audioCtx.close();
@@ -800,20 +950,51 @@
       }
     }
 
-    function speakText(text) {
+    // Voz fluida y natural con puntuación para pausas suaves
+    function speakFluidText(text) {
       if (!document.getElementById('optVoice').checked || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'es-ES';
-      utter.rate = 1.05;
+      if (!selectedSpanishVoice) loadBestSpanishVoice();
+
+      // Suavizar pausas naturales en comas y puntos
+      const formattedText = text.replace(/,\s*/g, ', ').replace(/\.\s*/g, '. ');
+      const utter = new SpeechSynthesisUtterance(formattedText);
+      utter.lang = selectedSpanishVoice ? selectedSpanishVoice.lang : 'es-ES';
+      if (selectedSpanishVoice) {
+        utter.voice = selectedSpanishVoice;
+      }
+
+      if (optVoiceStyle.value === 'energetic') {
+        utter.rate = 1.02;
+        utter.pitch = 1.05;
+      } else if (optVoiceStyle.value === 'calm') {
+        utter.rate = 0.90;
+        utter.pitch = 0.98;
+      } else {
+        utter.rate = 0.96;
+        utter.pitch = 1.01;
+      }
+
       window.speechSynthesis.speak(utter);
     }
 
-    function triggerAppAction(action) {
-      touchPointer.style.top = `${35 + Math.random() * 45}%`;
-      touchPointer.style.left = `${30 + Math.random() * 40}%`;
+    function applyCameraMove(sceneIndex) {
+      deviceMockup.classList.remove('cam-zoom', 'cam-tilt-right', 'cam-reset');
+      if (sceneIndex % 3 === 1) {
+        deviceMockup.classList.add('cam-zoom');
+      } else if (sceneIndex % 3 === 2) {
+        deviceMockup.classList.add('cam-tilt-right');
+      } else {
+        deviceMockup.classList.add('cam-reset');
+      }
+    }
+
+    function triggerAppAction(action, sceneIndex) {
+      applyCameraMove(sceneIndex);
+      touchPointer.style.top = `${32 + Math.random() * 46}%`;
+      touchPointer.style.left = `${28 + Math.random() * 44}%`;
       touchPointer.classList.add('active');
-      setTimeout(() => touchPointer.classList.remove('active'), 650);
+      setTimeout(() => touchPointer.classList.remove('active'), 700);
 
       if (appFrame.contentWindow) {
         appFrame.contentWindow.postMessage({
@@ -827,37 +1008,42 @@
       if (isRunning) return;
       isRunning = true;
       const items = Array.from(scenesList.querySelectorAll('.scene-item'));
-      startBackgroundBeat();
+      startBackgroundMusic();
+      progressFill.style.width = '0%';
 
       for (let i = 0; i < items.length; i++) {
         const text = items[i].querySelector('.scene-text').value;
         const action = items[i].querySelector('.scene-action').value;
 
-        stageHeadline.style.opacity = '0';
-        stageHeadline.style.transform = 'translateY(10px)';
-        await new Promise(r => setTimeout(r, 200));
+        stageHeadline.classList.remove('pop-in');
+        stageHeadline.classList.add('pop-out');
+        await new Promise(r => setTimeout(r, 220));
 
         stageHeadline.textContent = text;
-        stageHeadline.style.opacity = '1';
-        stageHeadline.style.transform = 'translateY(0)';
+        stageHeadline.classList.remove('pop-out');
+        stageHeadline.classList.add('pop-in');
 
-        statusBar.textContent = `Reproduciendo escena ${i + 1} de ${items.length}...`;
-        speakText(text);
-        triggerAppAction(action);
+        progressFill.style.width = `${Math.round(((i + 1) / items.length) * 100)}%`;
+        statusBar.textContent = `Escena ${i + 1} de ${items.length}: explicando y mostrando la app...`;
 
-        const duration = Math.max(4000, text.length * 68);
+        speakFluidText(text);
+        triggerAppAction(action, i);
+
+        // Tiempo suficiente para que la voz termine con fluidez y se vea la acción en pantalla
+        const duration = Math.max(4600, text.length * 76);
         await new Promise(r => setTimeout(r, duration));
       }
 
-      stopBackgroundBeat();
+      deviceMockup.classList.remove('cam-zoom', 'cam-tilt-right');
+      deviceMockup.classList.add('cam-reset');
+      stopBackgroundMusic();
       isRunning = false;
-      statusBar.textContent = 'Secuencia finalizada.';
+      statusBar.textContent = 'Video completo finalizado.';
       if (onFinish) onFinish();
     }
 
     btnPreview.addEventListener('click', () => runSequence());
 
-    // Modo Pantalla Completa Limpia para grabar en celular
     btnMobileFullscreen.addEventListener('click', async () => {
       document.body.classList.add('fullscreen-record-mode');
       countdownOverlay.style.display = 'flex';
@@ -880,7 +1066,6 @@
       countdownOverlay.style.display = 'none';
     });
 
-    // Grabación directa para navegadores de escritorio
     btnRecord.addEventListener('click', async () => {
       try {
         downloadArea.style.display = 'none';

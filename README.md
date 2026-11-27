@@ -1,14 +1,6 @@
-# PromoStudio PWA (v2 Inteligente)
+# PromoStudio PWA (v3 Estudio)
 
-## Novedades de esta actualización
-1. **Filtro inteligente en `promo-bridge.js`:** Ignora automáticamente botones administrativos (`Cerrar Sesión`, `Cancelar`, `Aviso`, `Guardar`, etc.) y prioriza pestañas y módulos comerciales (`Ventas`, `Inventario`, `Caja`, `Fiados`, `Suscripción`, etc.).
-2. **Redactor comercial automático:** Convierte cada función detectada en una frase publicitaria orientada al beneficio del cliente.
-3. **Scroll y clics en contenedores internos:** Detecta contenedores con scroll propio (`overflow-y: auto`) y abre menús desplegables si una opción está oculta.
-4. **Modo Grabar en Celular (Pantalla Completa):** Oculta los controles de edición y deja únicamente el lienzo vertical 9:16 con cuenta regresiva de 3 segundos para grabarlo limpio desde el teléfono.
-
-## Archivos incluidos
-- `index.html`
-- `promo-bridge.js` (recuerda reemplazar también este archivo en las apps donde lo hayas enlazado)
-- `manifest.json`
-- `sw.js`
-- `README.md`
+## Novedades de esta versión
+1. **Narrativa completa desde el primer segundo:** Estructura el video para explicar qué hace la aplicación, mostrar funciones reales en movimiento y cerrar con cómo probarla, de forma que quien ve el video entienda la propuesta de inmediato.
+2. **Voz más fluida y natural:** Selecciona automáticamente la mejor voz en español disponible en el dispositivo, respeta pausas naturales y permite elegir entre tres ritmos (*Fluida y Cercana*, *Dinámica Comercial* y *Pausada y Clara*) con música ambiental suave que no tapa la locución.
+3. **Estética y cámara dinámica:** Incluye cuatro estilos visuales (*Índigo Tech*, *Neón Viral*, *Esmeralda Pro* y *Dorado Premium*), orbes luminosos suaves, barra de progreso y zoom/inclinación sutil sobre la interfaz real.
