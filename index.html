@@ -120,13 +120,7 @@
       gap: 6px;
     }
 
-    label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    input[type="text"], input[type="url"], select, textarea {
+    input[type="text"], input[type="url"] {
       width: 100%;
       background: #090d16;
       border: 1px solid var(--border);
@@ -137,7 +131,7 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus {
       border-color: var(--primary);
     }
 
@@ -195,7 +189,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 300px;
+      max-height: 310px;
       overflow-y: auto;
     }
 
@@ -243,6 +237,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 22px 16px;
+      transition: all 0.3s ease;
     }
 
     .stage-bg-glow {
@@ -268,17 +263,18 @@
       text-transform: uppercase;
       color: #60a5fa;
       border: 1px solid rgba(255,255,255,0.15);
+      text-align: center;
     }
 
     .promo-headline {
       z-index: 5;
       text-align: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.22;
       color: #ffffff;
       text-shadow: 0 4px 12px rgba(0,0,0,0.6);
-      min-height: 48px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -309,12 +305,12 @@
 
     .touch-pointer {
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: rgba(59, 130, 246, 0.55);
       border: 2px solid #fff;
-      box-shadow: 0 0 15px #3b82f6;
+      box-shadow: 0 0 18px #3b82f6;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0);
@@ -336,8 +332,9 @@
       padding: 10px;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+      word-break: break-word;
     }
 
     .status-bar {
@@ -354,11 +351,103 @@
       padding: 12px;
       font-size: 0.78rem;
       color: var(--muted);
+      line-height: 1.4;
     }
 
     .bridge-box code {
       color: var(--accent);
       font-family: monospace;
+    }
+
+    /* Modo Pantalla Completa Limpia para Grabar en Celular */
+    body.fullscreen-record-mode {
+      padding: 0;
+      overflow: hidden;
+      background: #020617;
+    }
+
+    body.fullscreen-record-mode header,
+    body.fullscreen-record-mode .controls-panel,
+    body.fullscreen-record-mode .stage-title-bar,
+    body.fullscreen-record-mode .status-bar {
+      display: none !important;
+    }
+
+    body.fullscreen-record-mode .layout {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+    }
+
+    body.fullscreen-record-mode .stage-wrapper {
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      justify-content: center;
+    }
+
+    body.fullscreen-record-mode .phone-stage {
+      width: 100vw;
+      height: 100vh;
+      max-width: 430px;
+      border-radius: 0;
+      border: none;
+      padding: 36px 20px;
+    }
+
+    body.fullscreen-record-mode .device-mockup {
+      width: 270px;
+      height: 430px;
+    }
+
+    body.fullscreen-record-mode .device-mockup iframe {
+      width: 375px;
+      height: 600px;
+      transform: scale(0.705);
+    }
+
+    .countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .countdown-number {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .exit-fs-btn {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 9998;
+      background: rgba(15, 23, 42, 0.65);
+      color: #94a3b8;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 99px;
+      padding: 5px 10px;
+      font-size: 0.7rem;
+      display: none;
+      cursor: pointer;
+    }
+
+    body.fullscreen-record-mode .exit-fs-btn {
+      display: block;
     }
 
     #downloadArea {
@@ -375,18 +464,26 @@
 </head>
 <body>
 
+  <button class="exit-fs-btn" id="btnExitFs">Salir</button>
+
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div style="font-size:1rem; color:#94a3b8; font-weight:700;">Activa la grabadora de tu teléfono</div>
+    <div class="countdown-number" id="countdownNumber">3</div>
+    <div style="font-size:0.85rem; color:#cbd5e1;">El anuncio comenzará automáticamente</div>
+  </div>
+
   <header>
     <div class="brand">
       <div class="brand-badge">PS</div>
       <div>
         <h1>PromoStudio</h1>
       </div>
-      <span>PWA · 100% Gratis</span>
+      <span>PWA · v2 Inteligente</span>
     </div>
   </header>
 
   <main class="layout">
-    <section class="panel">
+    <section class="panel controls-panel">
       <div class="panel-title">
         <span>1. Enlace de tu GitHub Pages</span>
         <span id="bridgeStatus" style="font-size:0.75rem; color: var(--muted);">Esperando enlace...</span>
@@ -411,32 +508,34 @@
       </div>
 
       <div class="panel-title">
-        <span>2. Guion y Escenas Detectadas</span>
+        <span>2. Guion Comercial Automático</span>
         <button class="btn btn-outline" id="btnAddScene" style="padding: 5px 10px; font-size: 0.75rem;">+ Escena</button>
       </div>
 
       <div class="scenes-list" id="scenesList">
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 1 · GANCHO (4s)</span></div>
-          <input type="text" class="scene-text" value="¿Buscas llevar tu negocio al siguiente nivel?" />
-          <input type="text" class="scene-action" value="intro" placeholder="Acción en app (ej: intro, scroll, click:btn)" />
+          <div class="scene-header"><span>ESCENA 1 · GANCHO</span></div>
+          <input type="text" class="scene-text" value="Lleva el control total de tu negocio desde tu teléfono" />
+          <input type="text" class="scene-action" value="intro" placeholder="Acción (intro, scroll, click:Nombre)" />
         </div>
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 2 · INTERFAZ REAL (5s)</span></div>
-          <input type="text" class="scene-text" value="Control total, rápido y directo desde tu teléfono" />
+          <div class="scene-header"><span>ESCENA 2 · DEMO EN VIVO</span></div>
+          <input type="text" class="scene-text" value="Rápida, intuitiva y lista para trabajar sin complicaciones" />
           <input type="text" class="scene-action" value="scroll" placeholder="Acción en app" />
         </div>
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 3 · CIERRE (4s)</span></div>
-          <input type="text" class="scene-text" value="Pruébala hoy mismo. Fácil, rápida y lista para ti." />
+          <div class="scene-header"><span>ESCENA 3 · CIERRE</span></div>
+          <input type="text" class="scene-text" value="Pruébala hoy mismo y haz crecer tu negocio" />
           <input type="text" class="scene-action" value="cta" placeholder="Acción en app" />
         </div>
       </div>
 
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-outline" id="btnPreview" style="flex:1;">Vista Previa</button>
-        <button class="btn btn-accent" id="btnRecord" style="flex:2;">Grabar y Exportar Video</button>
+        <button class="btn btn-accent" id="btnMobileFullscreen" style="flex:2;">Grabar en Celular (Pantalla Completa)</button>
       </div>
+
+      <button class="btn btn-outline" id="btnRecord" style="width:100%; font-size:0.82rem;">Exportar Video Directo (PC / Escritorio)</button>
 
       <div id="downloadArea">
         <strong style="color: var(--accent); font-size:0.9rem;">¡Video publicitario generado con éxito!</strong>
@@ -444,12 +543,12 @@
       </div>
 
       <div class="bridge-box">
-        <strong>Conector Automático:</strong> Incluye <code>&lt;script src="promo-bridge.js"&gt;&lt;/script&gt;</code> en tus apps para que PromoStudio detecte sus botones reales y navegue sola dentro del teléfono.
+        <strong>Conector Inteligente:</strong> Incluye <code>&lt;script src="promo-bridge.js"&gt;&lt;/script&gt;</code> en tus apps. PromoStudio filtra botones administrativos y redacta frases vendedoras automáticamente.
       </div>
     </section>
 
     <section class="panel stage-wrapper">
-      <div class="panel-title" style="width:100%;">
+      <div class="panel-title stage-title-bar" style="width:100%;">
         <span>Lienzo Vertical (9:16 Reels / Shorts)</span>
       </div>
 
@@ -480,6 +579,8 @@
     const appUrlInput = document.getElementById('appUrl');
     const btnAnalyze = document.getElementById('btnAnalyze');
     const btnPreview = document.getElementById('btnPreview');
+    const btnMobileFullscreen = document.getElementById('btnMobileFullscreen');
+    const btnExitFs = document.getElementById('btnExitFs');
     const btnRecord = document.getElementById('btnRecord');
     const btnAddScene = document.getElementById('btnAddScene');
     const scenesList = document.getElementById('scenesList');
@@ -492,23 +593,65 @@
     const bridgeStatus = document.getElementById('bridgeStatus');
     const downloadArea = document.getElementById('downloadArea');
     const downloadLink = document.getElementById('downloadLink');
+    const countdownOverlay = document.getElementById('countdownOverlay');
+    const countdownNumber = document.getElementById('countdownNumber');
 
     let detectedFeatures = [];
     let isRunning = false;
     let audioCtx = null;
     let musicInterval = null;
 
+    // Redactor comercial automático según las palabras clave detectadas
+    function generateCommercialCopy(featureLabel, appName) {
+      const lower = featureLabel.toLowerCase();
+      if (lower.includes('venta') || lower.includes('vender')) {
+        return 'Registra tus ventas en segundos y agiliza cada cobro';
+      }
+      if (lower.includes('inventario') || lower.includes('producto') || lower.includes('stock')) {
+        return 'Controla tu inventario, precios y existencias al instante';
+      }
+      if (lower.includes('caja') || lower.includes('resumen') || lower.includes('reporte')) {
+        return 'Visualiza tus ganancias y movimientos en tiempo real';
+      }
+      if (lower.includes('fiado') || lower.includes('deuda') || lower.includes('crédito') || lower.includes('credito')) {
+        return 'Administra cuentas por cobrar y abonos sin perder un centavo';
+      }
+      if (lower.includes('tasa') || lower.includes('divisa') || lower.includes('moneda')) {
+        return 'Cálculos automáticos con tasa actualizada al momento';
+      }
+      if (lower.includes('suscrip') || lower.includes('pago móvil') || lower.includes('pago movil')) {
+        return 'Activa tu cuenta fácil y rápido con Pago Móvil';
+      }
+      if (lower.includes('equipo') || lower.includes('qr') || lower.includes('sincron')) {
+        return 'Conecta a tu equipo de trabajo con sincronización al instante';
+      }
+      if (lower.includes('catálogo') || lower.includes('catalogo') || lower.includes('cliente')) {
+        return 'Muestra tus productos de forma profesional a tus clientes';
+      }
+      return `Gestiona fácilmente ${featureLabel} desde ${appName}`;
+    }
+
+    function filterUsefulFeatures(rawList) {
+      const banned = ['cerrar', 'salir', 'cancelar', 'guardar', 'ok', 'aceptar', 'aviso', 'eliminar', 'borrar'];
+      return rawList.filter((item) => {
+        const clean = item.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
+        const lower = clean.toLowerCase();
+        if (clean.length < 3 || clean.length > 40) return false;
+        return !banned.some((b) => lower.includes(b));
+      });
+    }
+
     window.addEventListener('message', (event) => {
       if (!event.data || typeof event.data !== 'object') return;
       if (event.data.type === 'PROMO_BRIDGE_READY') {
         bridgeStatus.textContent = 'Puente conectado (Control total)';
         bridgeStatus.style.color = '#10b981';
-        detectedFeatures = event.data.features || [];
-        if (event.data.title) {
-          stageAppName.textContent = event.data.title;
-        }
-        if (detectedFeatures.length > 0) {
-          buildAutoScenes(event.data.title || 'Esta App', detectedFeatures);
+        const cleanFeatures = filterUsefulFeatures(event.data.features || []);
+        detectedFeatures = cleanFeatures;
+        const cleanTitle = (event.data.title || 'Esta App').split('-')[0].trim();
+        stageAppName.textContent = cleanTitle;
+        if (cleanFeatures.length > 0) {
+          buildAutoScenes(cleanTitle, cleanFeatures);
         }
       }
     });
@@ -520,7 +663,7 @@
         return;
       }
 
-      statusBar.textContent = 'Analizando aplicación y cargando interfaz real...';
+      statusBar.textContent = 'Analizando aplicación y seleccionando las mejores escenas...';
       bridgeStatus.textContent = 'Cargando vista...';
       bridgeStatus.style.color = '#94a3b8';
 
@@ -534,14 +677,15 @@
         if (hostParts[1] === 'github' && hostParts[2] === 'io' && pathParts.length > 0) {
           const user = hostParts[0];
           const repo = pathParts[0];
-          stageAppName.textContent = repo.replace(/-/g, ' ').toUpperCase();
+          const fallbackName = repo.replace(/-/g, ' ');
+          stageAppName.textContent = fallbackName.toUpperCase();
           stageCta.textContent = `Entra ya: ${parsed.hostname}/${repo}`;
 
           const repoRes = await fetch(`https://api.github.com/repos/${user}/${repo}`);
           if (repoRes.ok) {
             const repoData = await repoRes.json();
             const appTitle = repoData.name.replace(/-/g, ' ');
-            const appDesc = repoData.description || 'La herramienta inteligente diseñada para facilitarte el trabajo.';
+            const appDesc = repoData.description || '';
             stageAppName.textContent = appTitle.toUpperCase();
 
             const rawRes = await fetch(`https://raw.githubusercontent.com/${user}/${repo}/main/index.html`);
@@ -549,23 +693,24 @@
             if (rawRes.ok) {
               const htmlText = await rawRes.text();
               const doc = new DOMParser().parseFromString(htmlText, 'text/html');
-              const pageTitle = doc.querySelector('title')?.textContent?.trim();
+              const pageTitle = doc.querySelector('title')?.textContent?.split('-')[0]?.trim();
               if (pageTitle) stageAppName.textContent = pageTitle;
 
-              doc.querySelectorAll('h1, h2, h3, button').forEach(el => {
+              doc.querySelectorAll('nav button, [role="tab"], h2, h3, button').forEach(el => {
                 const txt = el.textContent.trim().replace(/\s+/g, ' ');
-                if (txt.length >= 4 && txt.length <= 45 && !extractedTexts.includes(txt)) {
+                if (!extractedTexts.includes(txt)) {
                   extractedTexts.push(txt);
                 }
               });
             }
 
-            buildAutoScenes(stageAppName.textContent, extractedTexts, appDesc);
-            statusBar.textContent = '¡Aplicación analizada! Revisa las escenas o graba directo.';
+            const filtered = filterUsefulFeatures(extractedTexts);
+            buildAutoScenes(stageAppName.textContent, filtered, appDesc);
+            statusBar.textContent = '¡Guion comercial listo! Puedes editarlo o iniciar la vista previa.';
           }
         } else {
           stageAppName.textContent = parsed.hostname;
-          statusBar.textContent = 'Interfaz cargada. Edita las escenas y presiona Grabar.';
+          statusBar.textContent = 'Interfaz cargada. Revisa las escenas y presiona Vista Previa.';
         }
       } catch (err) {
         statusBar.textContent = 'Interfaz cargada en el visor.';
@@ -576,8 +721,8 @@
       scenesList.innerHTML = '';
       const scenes = [
         {
-          label: 'GANCHO INICIAL',
-          text: description ? description : `Descubre todo lo que puedes hacer con ${title}`,
+          label: 'GANCHO COMERCIAL',
+          text: description ? description : `Transforma la gestión de tu negocio con ${title}`,
           action: 'intro'
         }
       ];
@@ -586,15 +731,15 @@
       if (topFeatures.length > 0) {
         topFeatures.forEach((feat, idx) => {
           scenes.push({
-            label: `FUNCIÓN REAL ${idx + 1}`,
-            text: `Explora: ${feat}`,
+            label: `BENEFICIO ${idx + 1} (${feat})`,
+            text: generateCommercialCopy(feat, title),
             action: `click:${feat}`
           });
         });
       } else {
         scenes.push({
           label: 'DEMO EN VIVO',
-          text: `Interfaz rápida, moderna y pensada para ti`,
+          text: `Todo organizado, rápido y directo desde tu teléfono`,
           action: 'scroll'
         });
       }
@@ -623,7 +768,7 @@
       scenesList.appendChild(div);
     }
 
-    btnAddScene.addEventListener('click', () => addSceneElement('PERSONALIZADA', 'Nueva característica destacada', 'scroll'));
+    btnAddScene.addEventListener('click', () => addSceneElement('PERSONALIZADA', 'Beneficio destacado de tu app', 'scroll'));
 
     function startBackgroundBeat() {
       if (!document.getElementById('optMusic').checked) return;
@@ -668,7 +813,7 @@
       touchPointer.style.top = `${35 + Math.random() * 45}%`;
       touchPointer.style.left = `${30 + Math.random() * 40}%`;
       touchPointer.classList.add('active');
-      setTimeout(() => touchPointer.classList.remove('active'), 600);
+      setTimeout(() => touchPointer.classList.remove('active'), 650);
 
       if (appFrame.contentWindow) {
         appFrame.contentWindow.postMessage({
@@ -700,7 +845,7 @@
         speakText(text);
         triggerAppAction(action);
 
-        const duration = Math.max(3800, text.length * 65);
+        const duration = Math.max(4000, text.length * 68);
         await new Promise(r => setTimeout(r, duration));
       }
 
@@ -712,10 +857,34 @@
 
     btnPreview.addEventListener('click', () => runSequence());
 
+    // Modo Pantalla Completa Limpia para grabar en celular
+    btnMobileFullscreen.addEventListener('click', async () => {
+      document.body.classList.add('fullscreen-record-mode');
+      countdownOverlay.style.display = 'flex';
+
+      for (let c = 3; c >= 1; c--) {
+        countdownNumber.textContent = c;
+        await new Promise(r => setTimeout(r, 1000));
+      }
+
+      countdownOverlay.style.display = 'none';
+      await runSequence(() => {
+        setTimeout(() => {
+          document.body.classList.remove('fullscreen-record-mode');
+        }, 1200);
+      });
+    });
+
+    btnExitFs.addEventListener('click', () => {
+      document.body.classList.remove('fullscreen-record-mode');
+      countdownOverlay.style.display = 'none';
+    });
+
+    // Grabación directa para navegadores de escritorio
     btnRecord.addEventListener('click', async () => {
       try {
         downloadArea.style.display = 'none';
-        statusBar.textContent = 'Selecciona esta pestaña en el aviso del navegador para capturar el video...';
+        statusBar.textContent = 'Selecciona esta pestaña en el aviso del navegador...';
 
         const stream = await navigator.mediaDevices.getDisplayMedia({
           video: { frameRate: 30 },
@@ -745,7 +914,7 @@
         });
 
       } catch (err) {
-        statusBar.textContent = 'Grabación cancelada o no soportada en este navegador. Usa Vista Previa o grabador de pantalla.';
+        statusBar.textContent = 'En celular usa el botón verde "Grabar en Celular (Pantalla Completa)".';
       }
     });
   </script>
