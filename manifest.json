@@ -1,7 +1,7 @@
 {
   "name": "PromoStudio - Creador de Videos Publicitarios",
   "short_name": "PromoStudio",
-  "description": "Genera videos publicitarios de alto impacto mostrando las funciones reales de tus aplicaciones desde GitHub Pages.",
+  "description": "Genera videos publicitarios navegando y ejecutando funciones reales dentro de tus aplicaciones desde GitHub Pages.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

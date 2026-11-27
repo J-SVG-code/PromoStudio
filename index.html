@@ -7,7 +7,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="https://j-svg-code.github.io/promostudio/icon-192.png" />
   <link rel="apple-touch-icon" href="https://j-svg-code.github.io/promostudio/icon-192.png" />
-  <title>PromoStudio v3 - Estudio de Lanzamiento de Apps</title>
+  <title>PromoStudio v5 - Ejecutor Real de Funciones</title>
   <style>
     :root {
       --bg: #070b14;
@@ -182,7 +182,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 290px;
+      max-height: 310px;
       overflow-y: auto;
     }
 
@@ -209,7 +209,6 @@
       font-size: 0.82rem;
     }
 
-    /* Escenario cinematográfico 9:16 */
     .stage-wrapper {
       display: flex;
       flex-direction: column;
@@ -236,7 +235,6 @@
       transition: background 0.6s ease;
     }
 
-    /* Temas visuales de alto impacto */
     .phone-stage.theme-neon {
       background: radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.36), transparent 55%),
                   radial-gradient(circle at 20% 90%, rgba(59, 130, 246, 0.32), transparent 55%),
@@ -308,7 +306,7 @@
 
     .promo-headline {
       text-align: center;
-      font-size: 1.16rem;
+      font-size: 1.14rem;
       font-weight: 900;
       line-height: 1.2;
       color: #ffffff;
@@ -375,9 +373,9 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(99, 102, 241, 0.6);
+      background: rgba(16, 185, 129, 0.65);
       border: 2.5px solid #ffffff;
-      box-shadow: 0 0 20px rgba(99, 102, 241, 0.95);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.95);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) scale(0);
@@ -444,7 +442,6 @@
       font-family: monospace;
     }
 
-    /* Pantalla completa limpia para celular */
     body.fullscreen-record-mode {
       padding: 0;
       overflow: hidden;
@@ -563,7 +560,7 @@
       <div>
         <h1>PromoStudio</h1>
       </div>
-      <span>PWA · v3 Estudio</span>
+      <span>PWA · v5 Uso Real</span>
     </div>
   </header>
 
@@ -612,25 +609,25 @@
       </div>
 
       <div class="panel-title">
-        <span>2. Guion Narrativo Completo</span>
-        <button class="btn btn-outline" id="btnAddScene" style="padding: 5px 10px; font-size: 0.74rem;">+ Escena</button>
+        <span>2. Funciones a Usar en Vivo</span>
+        <button class="btn btn-outline" id="btnAddScene" style="padding: 5px 10px; font-size: 0.74rem;">+ Función</button>
       </div>
 
       <div class="scenes-list" id="scenesList">
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 1 · PROMESA CLARA</span></div>
-          <input type="text" class="scene-text" value="Administra tu negocio completo desde el celular, sin complicaciones" />
-          <input type="text" class="scene-action" value="intro" placeholder="Acción (intro, scroll, click:Nombre)" />
+          <div class="scene-header"><span>ESCENA 1 · USAR EN VIVO</span></div>
+          <input type="text" class="scene-text" value="Mira cómo funciona esta app desde el celular, paso a paso" />
+          <input type="text" class="scene-action" value="use" placeholder="Acción (use, click:Inventario, click:Ventas->Registrar)" />
         </div>
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 2 · FUNCIONES EN VIVO</span></div>
-          <input type="text" class="scene-text" value="Controla inventario, ventas y cobros al instante en una sola pantalla" />
-          <input type="text" class="scene-action" value="scroll" placeholder="Acción en app" />
+          <div class="scene-header"><span>ESCENA 2 · EJECUTAR FUNCIÓN</span></div>
+          <input type="text" class="scene-text" value="Abre la sección, llena los datos y activa la función al instante" />
+          <input type="text" class="scene-action" value="click:Inventario" placeholder="Acción (click:Sección o botón)" />
         </div>
         <div class="scene-item">
-          <div class="scene-header"><span>ESCENA 3 · CIERRE DIRECTO</span></div>
-          <input type="text" class="scene-text" value="Rápida, práctica y lista para usar hoy mismo" />
-          <input type="text" class="scene-action" value="cta" placeholder="Acción en app" />
+          <div class="scene-header"><span>ESCENA 3 · PROBAR ACCIÓN</span></div>
+          <input type="text" class="scene-text" value="Todo listo para usar en tu día a día sin complicaciones" />
+          <input type="text" class="scene-action" value="click:Ventas" placeholder="Acción (click:Sección o botón)" />
         </div>
       </div>
 
@@ -647,7 +644,7 @@
       </div>
 
       <div class="bridge-box">
-        <strong>Conector Inteligente:</strong> Enlaza <code>&lt;script src="promo-bridge.js"&gt;&lt;/script&gt;</code> en tus apps para mostrar funciones reales, mover la cámara y explicar qué hace la app de principio a fin.
+        <strong>Ejecución Real de Funciones:</strong> Al activar una función, <code>promo-bridge.js</code> abre la pestaña o botón, escribe valores de ejemplo en los campos visibles y pulsa el botón de acción (como agregar, guardar, registrar o calcular).
       </div>
     </section>
 
@@ -677,7 +674,7 @@
         </div>
       </div>
 
-      <div class="status-bar" id="statusBar">Listo para crear un video claro y completo.</div>
+      <div class="status-bar" id="statusBar">Listo para usar las funciones de tu app en vivo.</div>
     </section>
   </main>
 
@@ -717,8 +714,8 @@
     let audioCtx = null;
     let musicInterval = null;
     let selectedSpanishVoice = null;
+    let detectedFeatures = [];
 
-    // Seleccionar la voz en español más natural disponible en el dispositivo
     function loadBestSpanishVoice() {
       if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices() || [];
@@ -736,7 +733,6 @@
       window.speechSynthesis.onvoiceschanged = loadBestSpanishVoice;
     }
 
-    // Cambiar tema visual en tiempo real
     optTheme.addEventListener('change', () => {
       phoneStage.classList.remove('theme-neon', 'theme-emerald', 'theme-gold');
       if (optTheme.value !== 'default') {
@@ -744,34 +740,30 @@
       }
     });
 
-    // Redacción explicativa y comercial para que cualquiera entienda qué hace la app al ver el video
-    function explainFeatureClearly(featureLabel, appName) {
+    function explainUsageClearly(featureLabel, appName) {
       const lower = featureLabel.toLowerCase();
       if (lower.includes('venta') || lower.includes('vender')) {
-        return `Con ${appName} registras cada venta rápido y mantienes tus cobros al día`;
+        return `Entramos a ${featureLabel} en ${appName}, cargamos los datos y registramos la venta al momento`;
       }
       if (lower.includes('inventario') || lower.includes('producto') || lower.includes('stock')) {
-        return `Revisa tu inventario y precios en segundos para saber qué tienes disponible`;
+        return `Abrimos ${featureLabel}, completamos el registro y actualizamos el stock en segundos`;
       }
       if (lower.includes('caja') || lower.includes('resumen') || lower.includes('reporte')) {
-        return `Mira el resumen de tu caja y tus resultados diarios de forma clara`;
+        return `Revisamos ${featureLabel} para ver cómo queda el movimiento del negocio al instante`;
       }
       if (lower.includes('fiado') || lower.includes('deuda') || lower.includes('crédito') || lower.includes('credito')) {
-        return `Lleva el control de créditos, fiados y abonos sin anotaciones sueltas`;
+        return `Usamos ${featureLabel} para anotar el crédito o abono y tener todo bajo control`;
       }
       if (lower.includes('tasa') || lower.includes('divisa') || lower.includes('moneda')) {
-        return `Calcula montos con tu tasa de cambio sin hacer cuentas manuales`;
+        return `Ingresamos el monto en ${featureLabel} y calculamos el cambio actualizado al instante`;
       }
       if (lower.includes('suscrip') || lower.includes('pago móvil') || lower.includes('pago movil')) {
-        return `Gestiona planes y pagos de forma sencilla desde tu teléfono`;
+        return `Abrimos ${featureLabel} y llenamos los datos de reporte de forma rápida`;
       }
       if (lower.includes('equipo') || lower.includes('qr') || lower.includes('sincron')) {
-        return `Sincroniza el trabajo de tu equipo de forma rápida y ordenada`;
+        return `Entramos a ${featureLabel} para sincronizar y trabajar en equipo sin enredos`;
       }
-      if (lower.includes('catálogo') || lower.includes('catalogo') || lower.includes('cliente')) {
-        return `Presenta tus productos y atiende a tus clientes con mayor orden`;
-      }
-      return `En ${appName} también puedes usar ${featureLabel} directamente desde la app`;
+      return `Abrimos ${featureLabel} en ${appName} y ejecutamos la función directamente en pantalla`;
     }
 
     function filterUsefulFeatures(rawList) {
@@ -779,7 +771,7 @@
       return rawList.filter((item) => {
         const clean = item.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim();
         const lower = clean.toLowerCase();
-        if (clean.length < 3 || clean.length > 42) return false;
+        if (clean.length < 2 || clean.length > 45) return false;
         return !banned.some((b) => lower.includes(b));
       });
     }
@@ -787,12 +779,13 @@
     window.addEventListener('message', (event) => {
       if (!event.data || typeof event.data !== 'object') return;
       if (event.data.type === 'PROMO_BRIDGE_READY') {
-        bridgeStatus.textContent = 'Puente conectado (Control total)';
+        bridgeStatus.textContent = 'Puente conectado (Uso real activo)';
         bridgeStatus.style.color = '#34d399';
         const cleanFeatures = filterUsefulFeatures(event.data.features || []);
         const cleanTitle = (event.data.title || 'Esta App').split('-')[0].trim();
         stageAppName.textContent = cleanTitle;
         if (cleanFeatures.length > 0) {
+          detectedFeatures = cleanFeatures;
           buildCompleteStoryScenes(cleanTitle, cleanFeatures, '');
         }
       }
@@ -805,7 +798,7 @@
         return;
       }
 
-      statusBar.textContent = 'Analizando tu aplicación para explicar qué hace de principio a fin...';
+      statusBar.textContent = 'Analizando tu aplicación y preparando el uso de funciones...';
       bridgeStatus.textContent = 'Cargando vista...';
       bridgeStatus.style.color = '#9ca3af';
 
@@ -838,7 +831,7 @@
               const pageTitle = doc.querySelector('title')?.textContent?.split('-')[0]?.trim();
               if (pageTitle) stageAppName.textContent = pageTitle;
 
-              doc.querySelectorAll('nav button, [role="tab"], h2, h3, button, label').forEach(el => {
+              doc.querySelectorAll('nav button, [role="tab"], [role="button"], h2, h3, button, label').forEach(el => {
                 const txt = el.textContent.trim().replace(/\s+/g, ' ');
                 if (!extractedTexts.includes(txt)) {
                   extractedTexts.push(txt);
@@ -847,8 +840,9 @@
             }
 
             const filtered = filterUsefulFeatures(extractedTexts);
+            detectedFeatures = filtered;
             buildCompleteStoryScenes(stageAppName.textContent, filtered, appDesc);
-            statusBar.textContent = '¡Guion completo listo! Explica qué hace la app y muestra sus funciones.';
+            statusBar.textContent = '¡Listo! Cada escena abrirá y usará una función de tu app.';
           }
         } else {
           stageAppName.textContent = parsed.hostname;
@@ -859,49 +853,50 @@
       }
     });
 
-    // Construye una historia completa: 1) Qué es y para qué sirve, 2-4) Funciones clave, 5) Cómo empezar
     function buildCompleteStoryScenes(title, features, description = '') {
       scenesList.innerHTML = '';
       const overviewText = description
-        ? `${title} es una app pensada para ${description.charAt(0).toLowerCase() + description.slice(1)}`
-        : `Conoce ${title}, la aplicación para organizar tu trabajo y tener todo claro desde tu teléfono`;
+        ? `${title} te permite ${description.charAt(0).toLowerCase() + description.slice(1)} directamente desde tu celular`
+        : `Así se usa ${title} en vivo para resolver tareas rápidas desde el celular`;
 
       const scenes = [
         {
-          label: 'QUÉ HACE LA APP',
+          label: 'USAR PANTALLA INICIAL',
           text: overviewText,
-          action: 'intro'
+          action: 'use'
         }
       ];
 
-      const topFeatures = features.slice(0, 3);
+      const topFeatures = features.slice(0, 4);
       if (topFeatures.length > 0) {
-        topFeatures.forEach((feat, idx) => {
+        topFeatures.forEach((feat) => {
           scenes.push({
-            label: `FUNCIÓN ${idx + 1} · ${feat}`,
-            text: explainFeatureClearly(feat, title),
+            label: `EJECUTAR · ${feat}`,
+            text: explainUsageClearly(feat, title),
             action: `click:${feat}`
           });
         });
       } else {
         scenes.push({
-          label: 'CÓMO FUNCIONA',
-          text: `Abre la aplicación, navega por sus secciones y ten tus datos siempre a la mano`,
-          action: 'scroll'
+          label: 'PROBAR CAMPOS Y ACCIONES',
+          text: `Llenamos los campos y activamos la función principal de ${title} en vivo`,
+          action: 'use'
         });
       }
 
       scenes.push({
-        label: 'POR QUÉ ELEGIRLA Y DÓNDE ENTRAR',
-        text: `Simple, rápida y lista para acompañarte. Entra al enlace y pruébala hoy mismo`,
-        action: 'cta'
+        label: 'CIERRE Y PRUEBA',
+        text: `Rápido, práctico y listo para usar hoy mismo. Entra al enlace y pruébalo`,
+        action: 'use'
       });
 
       scenes.forEach((sc, i) => addSceneElement(sc.label, sc.text, sc.action, i + 1));
     }
 
-    function addSceneElement(label = 'ESCENA', text = '', action = 'scroll', index = null) {
+    function addSceneElement(label = 'USAR FUNCIÓN', text = '', action = 'use', index = null) {
       const num = index || scenesList.children.length + 1;
+      const nextFeat = detectedFeatures[(num - 1) % Math.max(detectedFeatures.length, 1)];
+      const defaultAction = action || (nextFeat ? `click:${nextFeat}` : 'use');
       const div = document.createElement('div');
       div.className = 'scene-item';
       div.innerHTML = `
@@ -910,14 +905,21 @@
           <span style="cursor:pointer; color:#ef4444;" onclick="this.parentElement.parentElement.remove()">✕</span>
         </div>
         <input type="text" class="scene-text" value="${text.replace(/"/g, '&quot;')}" />
-        <input type="text" class="scene-action" value="${action}" placeholder="Acción (intro, scroll, click:Texto)" />
+        <input type="text" class="scene-action" value="${defaultAction}" placeholder="Acción (use, click:Sección, click:Pestaña->Botón)" />
       `;
       scenesList.appendChild(div);
     }
 
-    btnAddScene.addEventListener('click', () => addSceneElement('DETALLE CLAVE', 'Explica aquí otra función importante de la aplicación', 'scroll'));
+    btnAddScene.addEventListener('click', () => {
+      const idx = scenesList.children.length;
+      const feat = detectedFeatures[idx % Math.max(detectedFeatures.length, 1)];
+      addSceneElement(
+        feat ? `USAR · ${feat}` : 'USAR FUNCIÓN',
+        feat ? explainUsageClearly(feat, stageAppName.textContent || 'la app') : 'Abre otra función y ejecuta la acción en pantalla',
+        feat ? `click:${feat}` : 'use'
+      );
+    });
 
-    // Música suave ambiental de fondo que no compite con la voz
     function startBackgroundMusic() {
       if (!document.getElementById('optMusic').checked) return;
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -932,7 +934,7 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(chordNotes[step % chordNotes.length], now);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.032, now + 0.08);
+        gain.gain.linearRampToValueAtTime(0.03, now + 0.08);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.55);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -950,13 +952,11 @@
       }
     }
 
-    // Voz fluida y natural con puntuación para pausas suaves
     function speakFluidText(text) {
       if (!document.getElementById('optVoice').checked || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       if (!selectedSpanishVoice) loadBestSpanishVoice();
 
-      // Suavizar pausas naturales en comas y puntos
       const formattedText = text.replace(/,\s*/g, ', ').replace(/\.\s*/g, '. ');
       const utter = new SpeechSynthesisUtterance(formattedText);
       utter.lang = selectedSpanishVoice ? selectedSpanishVoice.lang : 'es-ES';
@@ -994,7 +994,7 @@
       touchPointer.style.top = `${32 + Math.random() * 46}%`;
       touchPointer.style.left = `${28 + Math.random() * 44}%`;
       touchPointer.classList.add('active');
-      setTimeout(() => touchPointer.classList.remove('active'), 700);
+      setTimeout(() => touchPointer.classList.remove('active'), 850);
 
       if (appFrame.contentWindow) {
         appFrame.contentWindow.postMessage({
@@ -1024,13 +1024,12 @@
         stageHeadline.classList.add('pop-in');
 
         progressFill.style.width = `${Math.round(((i + 1) / items.length) * 100)}%`;
-        statusBar.textContent = `Escena ${i + 1} de ${items.length}: explicando y mostrando la app...`;
+        statusBar.textContent = `Escena ${i + 1} de ${items.length}: usando función (${action})...`;
 
         speakFluidText(text);
         triggerAppAction(action, i);
 
-        // Tiempo suficiente para que la voz termine con fluidez y se vea la acción en pantalla
-        const duration = Math.max(4600, text.length * 76);
+        const duration = Math.max(5200, text.length * 80);
         await new Promise(r => setTimeout(r, duration));
       }
 

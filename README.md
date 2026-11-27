@@ -1,6 +1,6 @@
-# PromoStudio PWA (v3 Estudio)
+# PromoStudio PWA (v5 Uso Real)
 
-## Novedades de esta versión
-1. **Narrativa completa desde el primer segundo:** Estructura el video para explicar qué hace la aplicación, mostrar funciones reales en movimiento y cerrar con cómo probarla, de forma que quien ve el video entienda la propuesta de inmediato.
-2. **Voz más fluida y natural:** Selecciona automáticamente la mejor voz en español disponible en el dispositivo, respeta pausas naturales y permite elegir entre tres ritmos (*Fluida y Cercana*, *Dinámica Comercial* y *Pausada y Clara*) con música ambiental suave que no tapa la locución.
-3. **Estética y cámara dinámica:** Incluye cuatro estilos visuales (*Índigo Tech*, *Neón Viral*, *Esmeralda Pro* y *Dorado Premium*), orbes luminosos suaves, barra de progreso y zoom/inclinación sutil sobre la interfaz real.
+## Qué hace ahora para usar la función de verdad
+1. **Rellena campos visibles automáticamente:** Al entrar a una sección o activar una función, `promo-bridge.js` escribe valores de ejemplo acordes al campo (texto, números, cantidades o referencias) y dispara los eventos `input` y `change` para que la app reaccione como si alguien estuviera escribiendo.
+2. **Pulsa botones de acción:** Después de completar campos (o en una vista activa), busca y ejecuta botones como *Agregar*, *Registrar*, *Guardar*, *Calcular*, *Generar*, *Crear*, *Vender* o *Cobrar*.
+3. **Soporte para encadenar pasos (`->`):** En una escena puedes escribir acciones como `click:Inventario->Agregar` para que primero abra la pestaña o sección y luego ejecute la acción interna.
